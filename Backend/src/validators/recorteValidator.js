@@ -14,7 +14,7 @@ const createRecorteSchema = z.object({
   status: z.boolean({ invalid_type_error: "O status deve ser um valor booleano (true/false)." }),
   key: z.string({ required_error: "A chave é obrigatória." }),
 
-  imageUrl: z.string().url("URL da imagem deve ser válida.").optional().nullable(),
+  imageUrl: z.url("URL da imagem deve ser válida.").optional().nullable(),
 });
 
 const updateRecorteSchema = createRecorteSchema.partial()

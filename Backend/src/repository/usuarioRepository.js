@@ -1,30 +1,32 @@
 import prisma from '../../prisma/cliente.js';
 
-const create = async (senha) => {
+const create = async (dadosUsuario) => {
+  const { email, senha } = dadosUsuario;
   const usuario = await prisma.usuario.create({
     data: {
-      senha: senha,
+      email,
+      senha,
     },
   });
   return usuario;
 };
 
-const findBySenha = async (senha) => {
+const findByEmail = async (email) => {
   const usuario = await prisma.usuario.findUnique({
-    where: { senha: senha },
+    where: { email: email },
   });
   return usuario;
 };
 
-const deleteBySenha = async (senha) => {
-    await prisma.usuario.deleteMany({
-        where: { senha: senha },
+const deleteById = async (id) => {
+    await prisma.usuario.delete({
+        where: { id: id },
     });
 };
 
 
 export default {
   create,
-  findBySenha,
-  deleteBySenha,
+  findByEmail,
+  deleteById,
 };

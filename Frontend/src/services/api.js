@@ -6,6 +6,8 @@ const api = axios.create({
   baseURL: 'http://localhost:3001', 
 });
 
+/* NAVEGAÇÃO PARA ENDPOINTS DO CONTROLLER DOS RECORTES*/ 
+
 export const getRecortes = (params = {}) => api.get('/recortes', {params});
 export const getRecorteById = (id) => api.get(`/recortes/${id}`);
 export const createRecorte = (data) => api.post('/recortes', data);
@@ -25,7 +27,11 @@ export const uploadRecorteImage = (id, file) => {
   });
 };
 
-export const login = (senha) => api.post('/auth/login', { senha });
+
+/* NAVEGAÇÃO PARA ENDPOINTS DO CONTROLLER DO USUARIO*/ 
+
+export const register = (dadosUsuario) => api.post('/auth/register', dadosUsuario);
+export const login = (email, senha) => api.post('/auth/login', { email, senha });
 
 api.interceptors.request.use(
   (config) => {
@@ -42,13 +48,22 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
   (response) => {
+    const novoToken = response.headers['authorization'];
+    if(novoToken) {
+      const token = novoToken.split(' ')[1];
+      localStorage.setItem('authToken', token);
+    }
     return response;
   },
   (error) => {
-    if (error.response && error.response.status === 401) {
+    if (
+      error.response &&
+      error.response.status === 401 &&
+      !error.config.url.endsWith('/login') &&  
+      !error.config.url.endsWith('/register')
+    ) {
       localStorage.removeItem('authToken');
-    
-      Navigate('/login');
+      window.location.href = '/login';
     }
     return Promise.reject(error);
   }

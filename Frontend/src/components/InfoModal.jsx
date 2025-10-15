@@ -30,7 +30,7 @@ const InfoModal = ({ isOpen, onClose, title, message, onConfirm, confirmText, ca
             {icon}
             <div>
               <h3 className="text-xl font-bold text-gray-800 mb-2">{title}</h3>
-              <p className="text-gray-600">{message}</p>
+              <p className="text-gray-600" style={{ whiteSpace: 'pre-wrap' }}>{message}</p>
             </div>
           </div>
           <div className="bg-gray-50 px-6 py-4 flex justify-end gap-3 rounded-b-lg">

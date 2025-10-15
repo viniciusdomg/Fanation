@@ -1,41 +1,49 @@
 import repository from '../repository/usuarioRepository.js';
-//import bcrypt from 'bcryptjs';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
-const seedAdminUsuario = async () => {
-  const password = 'Password@123';
+const registrar = async (dadosUsuario) => {
+  const { nome, email, senha } = dadosUsuario;
 
-  await repository.deleteBySenha(password);
-  
-  //const salt = await bcrypt.genSalt(10);
-  //const hashedPassword = await bcrypt.hash(password, salt);
+  const usuarioExistente = await repository.findByEmail(email);
+  if (usuarioExistente) {
+    throw new Error("E-mail já cadastrado.");
+  }
 
-  const novoUsuario = await repository.create(password);
+  const salt = await bcrypt.genSalt(10);
+  const senhaCriptografada = await bcrypt.hash(senha, salt);
+
+  const novoUsuario = await repository.create({
+    email,
+    senha: senhaCriptografada,
+  });
+
+  delete novoUsuario.senha;
   return novoUsuario;
 };
 
-const autenticar = async (senha) => {
-  const usuario = await repository.findBySenha(senha);
+const autenticar = async (email, senha) => {
+  const usuario = await repository.findByEmail(email);
 
-  if(!usuario){
-    throw new Error("Credencial inválidas, verifique novamente");
+  if (!usuario) {
+    throw new Error("Informe um email e senha corretos.");
   }
 
-  //const isSenha = await bcrypt.compare(senha, usuario.password);
-  //if(!isSenha){
-    //throw new Error("Erro ao transformar o hash da senha");
-  //}
+  const senhaValida = await bcrypt.compare(senha, usuario.senha);
+  if (!senhaValida) {
+    throw new Error("Informe um email e senha corretos.");
+  }
 
   const token = jwt.sign({ userId: usuario.id }, process.env.JWT_SECRET, {
-    expiresIn: '1h', 
+    expiresIn: '1h',
   });
 
   delete usuario.senha;
 
-  return { usuario, token }
-}
+  return { usuario, token };
+};
 
 export default {
-  seedAdminUsuario,
+  registrar,
   autenticar
 };

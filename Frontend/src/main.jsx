@@ -10,11 +10,16 @@ import Visualizacao from './pages/Visualizacao.jsx'
 import LoginPage from './pages/Login.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import ModeloVisualizacao from './pages/ModeloVisualizacao.jsx'
+import Registrar from './pages/Registrar.jsx'
 
 const router = createBrowserRouter([
   {
     path: "/login",
     element: <LoginPage />
+  },
+  {
+    path: "/register",
+    element: <Registrar />
   },
   {
     path: "/",

@@ -179,7 +179,7 @@ const PecasFormulario = () => {
         setModalState({ isOpen: false, title: '', message: '', type: 'info', onConfirm: null, onCloseAction: null });
     };
 
-    if (loading) return <p>Carregando dados da peça...</p>;
+    if (loading) return <p>Salvando dados da peça...</p>;
 
     const capitalize = (s) => {
         if (typeof s !== 'string' || !s) return '';
