@@ -87,13 +87,6 @@ Execute o comando do Prisma para criar as tabelas no seu banco de dados.
 npx prisma migrate dev
 ```
 
-#### e. (Opcional) Popular o Banco com um Usuário Admin
-Execute o script de seed para criar um usuário administrador inicial.
-```bash
-npx prisma db seed
-```
-A senha padrão definida no projeto é `Password@123`.
-
 ### 3. Configuração do Frontend
 
 #### a. Instalar Dependências
