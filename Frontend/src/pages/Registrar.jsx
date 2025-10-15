@@ -65,7 +65,7 @@ const Registrar = () => {
                 </div>
 
                 <main className="flex-grow flex items-center justify-center p-4">
-                    <div className="w-full max-w-sm bg-white md:bg-transparent rounded-lg shadow-md md:shadow-none p-8 md:p-0">
+                    <div className="w-full max-w-sm bg-white md:bg-transparent rounded-lg p-8 md:p-0">
 
                         <div className="text-center space-y-2 mb-6">
                             <div className="flex justify-center">
